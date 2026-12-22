@@ -54,6 +54,11 @@ INCLUDED_GLOBS = [
     "site/**/*.html",
     "site/**/*.js",
     "site/**/*.css",
+    # The public explainer page ships from landing/ (site/ is git-ignored).
+    "landing/**/*.html",
+    "landing/**/*.js",
+    "landing/**/*.css",
+    "landing/**/*.md",
 ]
 
 EXCLUDED = {
