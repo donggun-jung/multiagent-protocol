@@ -3,8 +3,8 @@
 (Named `landing/`, not `site/`, because `site/` is git-ignored as a docs
 build-output convention.)
 
-`index.html` is a fully self-contained, bilingual (ko default / en toggle)
-explainer for non-developer operators. Since 2026-10-06 it describes the
+`index.html` (markup and styles) plus `app.js` (language toggle and copy
+buttons) form a bilingual (ko default / en toggle) explainer for non-developer operators. Since 2026-10-06 it describes the
 operating discipline as the author actually runs it — presented as a worked
 example with no personal data (no names, contacts or hosts); adopters keep their
 own values in their own private config — with this engine as the option for
@@ -31,14 +31,15 @@ private repositories on GitHub Free:
 Model names on the page are the current seat occupants. When a generation
 changes, update the team cards and the date stamps (hero kicker, footer).
 
-- **No build step.** One static file; the only external request is the SUIT
-  variable font from jsDelivr.
+- **No build step.** Two static files (`index.html`, `app.js`); the only
+  external request is the SUIT variable font from jsDelivr. The script lives
+  in its own file, with no inline script or inline event handler, so a strict
+  `script-src 'self'` Content-Security-Policy can be served for the page.
 - **No analytics, no telemetry** — same rule as the bot
   (`AGENTS.md` non-negotiable #6).
 - **No personal data** — the page carries only the public repository links.
-  `.github/scripts/scan_no_personal_data.py` does not currently include
-  `landing/**` in its `INCLUDED_GLOBS`, so check the page with a locally
-  widened copy of the scan (or by hand) before each deploy.
+  `.github/scripts/scan_no_personal_data.py` covers `landing/**`
+  (html, js, css, md), so the CI scan checks the page on every PR.
 
 Serve it from anything that can serve a static file (GitHub Pages, any
 reverse proxy, `python -m http.server`). Content honesty rule: the engine
@@ -48,5 +49,8 @@ sections follow the author's current practice and carry a last-updated date.
 
 Canonical deployment (2026-07-07): served at **`https://ai.jdg.dev/multiagent/`**
 — that domain hosts multiple content sections, so the root redirects here
-until a hub index exists. Redeploy = copy this file into the host's
-`site/multiagent/` directory (read-only static mount; no restart needed).
+until a hub index exists. Redeploy = copy `index.html` and `app.js` together into the
+host's `site/multiagent/` directory (read-only static mount; no restart
+needed). Deploy both files in the same step — the page loads `app.js` by
+relative path, and an old `index.html` with a new `app.js` (or the reverse)
+can break the language toggle.
