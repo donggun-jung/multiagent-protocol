@@ -11,17 +11,18 @@ own values in their own private config — with this engine as the option for
 private repositories on GitHub Free:
 
 - why an AI team needs discipline;
-- the team shape — a command seat (the manager: plans, assigns, designs the
-  checks, declares done), a Codex labor seat (the builder, with an explicit
-  effort per job), an Opus workhorse for non-code volume work, a checker that
-  never made the work (preferably another vendor), and a cross-vendor plan
-  consult for heavy plans — plus how one piece of work flows and the
-  allocation rules;
+- the team shape — a command seat (the manager: plans, sets the risk grade,
+  assigns, designs the checks, declares done; Opus day to day, Fable for heavy
+  calls), a Codex labor seat (the builder, effort starting low per job), an
+  Opus workhorse for non-code volume work, review matched to three risk grades
+  (maker self-check / one other seat / cross-vendor, with round caps), and a
+  cross-vendor plan consult for heavy work — plus how one piece of work flows
+  and the allocation rules;
 - the four devices (traffic light / approvals / name tags / receipts) as they
   run today: GitHub Pro rulesets, two questions plus a written severe list
   with standing delegation, six identity trailers, receipt-backed done
   verdicts;
-- the ten-article quality constitution and the working habits;
+- the quality principles (rules kept in three documents) and the working habits;
 - the preference layer, a delegated setup prompt for the current setup, and an
   honest machine-enforced vs discipline-kept status;
 - a collapsed appendix for private repositories on GitHub Free: this engine's
