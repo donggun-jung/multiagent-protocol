@@ -230,7 +230,7 @@
     "fit.r3c": "<strong>Today's default</strong> — if you can pay, it is simpler and sturdier, which is why this discipline moved onto it. Agent identity is added with a required signature check, approvals with the approval-boundary rules.",
     "engine.line": "The engine's full status matrix lives in <a href=\"https://github.com/donggun-jung/multiagent-protocol/blob/main/STATUS.md\" rel=\"noopener\">STATUS.md</a>.",
     "foot.line": "One human, many agents, one discipline.",
-    "foot.updated": "Last updated 2026-12-23 · reflects current practice",
+    "foot.updated": "Last updated 2026-12-27 · reflects current practice",
     "foot.docs": "Docs", "foot.wizard": "Setup wizard"
   };
 
